@@ -43,6 +43,7 @@ DEFAULT_CHAIKIN_RATIO = 0.25
 MIN_RING_VERTICES = 3
 
 
+
 def osm_tags(properties: Mapping) -> dict[str, str]:
     """Read GDAL HSTORE other_tags plus dedicated OSM fields."""
     def unescape(value: str) -> str:
