@@ -1,0 +1,239 @@
+{
+  "validate_elevation": [
+    "connection_group = p.add_mutually_exclusive_group(required=True)",
+    "connection_group.add_argument('--db-service', help='libpq service name')",
+    "connection_group.add_argument('--database', help='libpq connection string (legacy)')",
+    "p.add_argument('--dem', required=True, type=Path, help='DEM raster file')",
+    "p.add_argument('--cache-file', required=True, type=Path, help='Persistent SQLite DEM sample cache')",
+    "p.add_argument('--marker-file', required=True, type=Path, help='Tool-owned LiteBuild primary output')",
+    "p.add_argument('--diagnostics', type=Path, help='Optional diagnostic CSV')",
+    "p.add_argument('--table', required=True)",
+    "p.add_argument('--batch-size', type=int, default=1000)",
+    "p.add_argument('--threshold', type=float, default=1000)",
+    "p.add_argument('--class', dest='classes', action='append', default=None, help='Filter by PostGIS class; repeat for multiple classes ')"
+  ],
+  "lakeshore_slope": [
+    "parser.add_argument('input_gpkg', type=Path)",
+    "parser.add_argument('slope_raster', type=Path, help='slope raster in degrees (DEM-aligned)')",
+    "parser.add_argument('output_csv', type=Path)",
+    "parser.add_argument('--layer', default='water')",
+    "parser.add_argument('--samples', type=int, default=48, help='Maximum shoreline sample positions (default: 48)')",
+    "parser.add_argument('--inner-m', type=float, default=None, help='Landward sample offset in ground meters (default: two slope-raster pixels)')",
+    "parser.add_argument('--outer-m', type=float, default=None, help='Compatibility option; must exceed inner offset if supplied. No ring is constructed.')",
+    "parser.add_argument('--min-valid-fraction', type=float, default=0.25)",
+    "parser.add_argument('--min-samples', type=int, default=8)",
+    "parser.add_argument('--debug-gpkg', type=Path, help='Not supported in sparse sampling mode (fails rather than silently omitting output)')",
+    "parser.add_argument('--no-progress', action='store_true')"
+  ],
+  "lake_synthetic_depth": [
+    "p.add_argument('water_gpkg', type=Path)",
+    "p.add_argument('lake_slopes_csv', type=Path)",
+    "p.add_argument('reference_dem', type=Path)",
+    "p.add_argument('output_depth_tif', type=Path)",
+    "p.add_argument('--layer', default='water')",
+    "p.add_argument('--grid-m', type=float, default=8, help='Maximum desired basin solve cell size in ground meters (default: 8)')",
+    "p.add_argument('--max-cells', type=int, default=250000, help='Maximum approximate basin solver grid cells')",
+    "p.add_argument('--depth-cap', type=float, default=35, help='Upper limit for lake synthetic depth in meters (default: 35)')",
+    "p.add_argument('--depth-scale', type=float, default=0.3, help='Scale factor for shoreline slope x area-derived radius (default: 0.3)')",
+    "p.add_argument('--basin-profile', choices=('plateau', 'roundness'), default='plateau', help=\"Basin floor algorithm: 'plateau' (flat sediment floor, default) or 'roundness' (original power-curve profile)\")",
+    "p.add_argument('--plateau-ratio', type=float, default=0.55, help=\"Threshold (0.0-1.0) where depth reaches 100%% max for '--basin-profile plateau' (default: 0.55)\")",
+    "p.add_argument('--basin-roundness', type=float, default=2.0, help=\"Exponent for '--basin-profile roundness' (default: 2.0)\")",
+    "p.add_argument('--river-depth', type=float, default=5, help='Constant synthetic depth for river polygons (default: 5)')",
+    "p.add_argument('--skip-rivers', action='store_true', help='Omit river polygons entirely. Use when rivers are rendered from a separate categorical layer.')",
+    "p.add_argument('--min-samples', type=int, default=16, help='Minimum samples for a measured slope; otherwise use fallback (default: 16)')",
+    "p.add_argument('--default-slope', type=float, default=DEFAULT_SLOPE, help='Fallback shoreline slope for untrusted/missing estimates (default: 0.02)')",
+    "p.add_argument('--overwrite', action='store_true')",
+    "p.add_argument('--overlap-policy', choices=('error', 'max-depth'), default='max-depth', help='Handle overlapping water polygons: max-depth (default) combines using greater depth')",
+    "p.add_argument('--no-progress', action='store_true', help='Disable carriage-return progress reporting')"
+  ],
+  "render_lake_depth": [
+    "parser.add_argument('depth_tif', type=Path)",
+    "parser.add_argument('output_tif', type=Path)",
+    "parser.add_argument('--rgb-0m', type=parse_rgb, default=(51, 65, 89), help='Shallow RGB,')",
+    "parser.add_argument('--rgb-deep', type=parse_rgb, default=(39, 51, 71), help='Deep RGB at --deep-at, ')",
+    "parser.add_argument('--alpha-0m', type=parse_alpha, default=150, help='Alpha at 0 m, 0-255 (default: 150)')",
+    "parser.add_argument('--alpha-deep', type=parse_alpha, default=255, help='Alpha at --deep-at, 0-255 (default: 255)')",
+    "parser.add_argument('--deep-at', type=float, default=30.0, help='Depth in meters that maps to the deep color (default: 30)')",
+    "parser.add_argument('--gamma', type=float, default=2.8, help='Power-curve exponent for the gradient (default: 2.8)')",
+    "parser.add_argument('--edge-ramp-px', type=float, default=0.0, help='Feather water alpha inward from shore over N pixels (default: 0, disabled)')",
+    "parser.add_argument('--river-width-px', type=float, default=0.0, help='Widen constant-depth rivers outward by N pixels (default: 0, disabled)')",
+    "parser.add_argument('--river-alpha', type=parse_alpha, default=235, help='River opacity, ignoring shoreline edge feather (default: 235)')",
+    "parser.add_argument('--river-rgb', type=parse_rgb, default=(38, 51, 59), help='River color (default: #26333B)')",
+    "parser.add_argument('--river-depth', type=float, default=5.0, help='Exact constant depth used to identify rivers (default: 5 m)')",
+    "parser.add_argument('--no-progress', action='store_true', help='Disable tqdm progress output')"
+  ],
+  "align_osm": [
+    "parser.add_argument('source', type=Path, help='Source .osm.pbf file')",
+    "parser.add_argument('template', type=Path, help='Template DEM GeoTIFF')",
+    "parser.add_argument('output', type=Path, help='Output .osm.pbf file')",
+    "parser.add_argument('--overwrite', action='store_true', help='Replace an existing output after success')"
+  ],
+  "extract_features": [
+    "parser.add_argument('--config', required=True)",
+    "parser.add_argument('--layer', help='Layer name (only necessary for multi-layer YAML)')",
+    "parser.add_argument('--profile', default='base_features')",
+    "parser.add_argument('--bbox', required=True, help='west,south,east,north, WGS84')",
+    "parser.add_argument('--database', required=True, help='libpq connection string')",
+    "parser.add_argument('--output', required=True)",
+    "parser.add_argument('--count-tags', action='store_true', help='Generate tag_count from OSM tag keys using --tag-count-config')",
+    "parser.add_argument('--tag-count-config', type=Path, help='Rules YAML for --count-tags (ignored unless counting is enabled)')"
+  ],
+  "extract_osm": [
+    "parser.add_argument('--input', required=True, type=Path, help='Path to the input OSM file (.osm or .pbf).')",
+    "parser.add_argument('--config', required=True, type=Path, help='Path to the extraction configuration YAML file.')",
+    "parser.add_argument('--output', required=True, type=Path, help='Path for the output file.')",
+    "parser.add_argument('--touch-only', action='store_true', help='Touch the primary output file and exit without performing spatial matching.')",
+    "parser.add_argument('--substitutions', required=False, type=Path, help='Path to the substitutions YAML file.')",
+    "parser.add_argument('--ignore-tags', dest='ignore_tags', required=False, type=Path, help='Path to the ignore_tags YAML file.')"
+  ],
+  "extract_gpkg": [
+    "parser.add_argument('input_gpkg', type=Path)",
+    "parser.add_argument('output_gpkg', type=Path)",
+    "parser.add_argument('reference_raster', type=Path)",
+    "parser.add_argument('--layer', action='append', required=True, type=parse_layer_spec, metavar='SOURCE[:DEST]', help='Repeat for multiple layers.')",
+    "parser.add_argument('--where', help='Optional OGR attribute filter applied to all selected layers.')",
+    "parser.add_argument('--lco', action='append', metavar='NAME=VALUE', help=f'Repeatable layer creation option. Default: {DEFAULT_LCO}')"
+  ],
+  "gpkg_calc": [
+    "parser.add_argument('input_gpkg', type=Path, help='Input GeoPackage')",
+    "parser.add_argument('output_gpkg', type=Path, help='Output GeoPackage')",
+    "parser.add_argument('--layer', required=True, help='GeoPackage layer/table to update')",
+    "parser.add_argument('--column', required=True, help='Destination column')",
+    "parser.add_argument('--calc', required=True, choices=sorted(CALCULATORS), help='Named calculation to apply')"
+  ],
+  "osm_to_gpkg": [
+    "parser.add_argument('input', type=Path, help='Source .osm.pbf (or .osm) file')",
+    "parser.add_argument('output', type=Path, help='Destination .gpkg file (replaced on success)')",
+    "parser.add_argument('--include', action='append', default=[], metavar='OSMIUM_EXPR', help='Osmium tags-filter expression; repeat for OR matches')",
+    "parser.add_argument('--exclude', action='append', default=[], metavar='OSMIUM_EXPR', help='Osmium invert-match expression; repeat for OR exclusions')",
+    "parser.add_argument('--layer', action='append', choices=OSM_LAYERS, help='GDAL OSM source layer')",
+    "parser.add_argument('--name', help='Output layer name (single-layer extraction only)')",
+    "parser.add_argument('--osm-config', type=Path, help='Optional GDAL OSM driver configuration file')",
+    "parser.add_argument('--t-srs', metavar='SRS', help='Optional target CRS, e.g. EPSG:3857')",
+    "parser.add_argument('--no-make-valid', action='store_true', help='Disable default GDAL geometry repair (retain invalid source geometry for debugging)')",
+    "parser.add_argument('--lco', action='append', default=[], metavar='NAME=VALUE', help='GDAL GeoPackage layer creation option (repeatable)')",
+    "parser.add_argument('--min-area-m2', type=float, default=None, help='Minimum ground area (m\u00b2) for retained polygons after multipolygon assembly. Default: no area filtering.')",
+    "parser.add_argument('--area-exempt-tag', action='append', default=[], metavar='KEY=VALUE', help='Keep polygons matching this OSM tag regardless of area; repeatable (OR). Overrides temporary legacy river exemptions. Requires --min-area-m2. Tags may be in dedicated attributes or GDAL other_tags.')",
+    "parser.add_argument('--empty-layer', choices=EMPTY_GEOMETRY_TYPES, metavar='GEOMETRY', help='Create an empty GeoPackage layer of this geometry type instead of extracting OSM data. Requires --name and --t-srs.')",
+    "parser.add_argument('--no-water', '--no_water', dest='no_water', action='store_true', help='Deprecated: create an empty MultiPolygon layer named by --name. Requires --layer multipolygons and --t-srs; use --empty-layer MultiPolygon.')"
+  ],
+  "publish_osm": [
+    "parser.add_argument('--input', type=Path, required=True, help='Path to the classified OSM file to import.')",
+    "parser.add_argument('--carto-dir', type=Path, required=True, help=\"Path to the 'openstreetmap-carto' project directory.\")",
+    "parser.add_argument('--log-level', type=int, choices=range(0, 6), default=5, help='Set log level (0=quiet, 5=verbose). Default is 5.')"
+  ],
+  "calc_latlon": [
+    "parser.add_argument('--osm-file', type=Path, required=True, help='Path to OSM file')",
+    "parser.add_argument('--config', type=Path, required=True, help='Path to classification yml')",
+    "parser.add_argument('--output', type=Path, required=True, help='Path for output CSV')",
+    "parser.add_argument('--build-dir', type=Path, required=True, help='Build directory')"
+  ],
+  "cache_wikipedia": [
+    "parser.add_argument('--input', type=Path, help='Input feature CSV')",
+    "parser.add_argument('--cache-file', type=Path, help='Existing SQLite Wikipedia/Wikidata cache')",
+    "parser.add_argument('--project', help='Project name for Wikimedia User-Agent')",
+    "parser.add_argument('--email', help='Contact email for Wikimedia User-Agent')",
+    "parser.add_argument('--lang', default='en', help='Wikipedia language code')",
+    "parser.add_argument('--name-col', default='name', help='Feature name column')",
+    "parser.add_argument('--category-col', default='category', help='Sub-category column used only for lookup preprocessing')",
+    "parser.add_argument('--wiki-col', default='wikipedia', help='Wikipedia tag column')",
+    "parser.add_argument('--wikidata-col', default='wikidata', help='Wikidata tag column')",
+    "parser.add_argument('--preprocessing-config', type=Path, help=f'Lookup preprocessing YAML ')",
+    "parser.add_argument('--marker-file', type=Path, help='Profile-specific marker file written after a successful cache update')",
+    "parser.add_argument('--dry-run', action='store_true', help='Show lookup preprocessing and API requests without HTTP or file writes')",
+    "parser.add_argument('--fallback-search', action='store_true', help='Enable fallback Wikipedia intitle search for exact-title misses (disabled by default)')",
+    "parser.add_argument('--force', action='append', default=[], metavar='TITLE', help='Refresh this Wikipedia title directly, bypassing its cached result; repeat for multiple titles. Runs a targeted acquisition without the input CSV.')",
+    "parser.add_argument('--force-file', type=Path, metavar='PATH', help='UTF-8 text file containing one Wikipedia title per line; blank lines and # comments are ignored. Can be combined with --force.')",
+    "parser.add_argument('--trace-name', action='append', default=[], metavar='NAME', help='Trace an exact input feature name (case-insensitive); repeat for multiple names')",
+    "parser.add_argument('--verify-cache-only', action='store_true', help='Read-only validation: fail on unexpected cache misses without HTTP or writes')"
+  ],
+  "import_wikipedia": [
+    "parser.add_argument('--input', type=Path, required=True, help='Existing schema-v2 JSON cache')",
+    "parser.add_argument('--output', type=Path, required=True, help='New SQLite cache; must not exist')"
+  ],
+  "wiki_categories": [
+    "parser.add_argument('--metadata-cache', type=Path, required=True, help='Existing Wikipedia SQLite cache containing Wikidata entities')",
+    "parser.add_argument('--category-cache', type=Path, default=Path(DEFAULT_CATEGORY_CACHE), help=f'Category cache to update (default: {DEFAULT_CATEGORY_CACHE})')",
+    "parser.add_argument('--project', required=True, help='Project/application name used in the Wikimedia User-Agent')",
+    "parser.add_argument('--email', required=True, help='Contact email used in the Wikimedia User-Agent')",
+    "parser.add_argument('--language', default=DEFAULT_LANGUAGE, help=f'Wikidata label language (default: {DEFAULT_LANGUAGE})')",
+    "parser.add_argument('--marker-file', type=Path, required=True, help='Profile-specific marker file written after a successful cache update.')"
+  ],
+  "match_wikipedia": [
+    "parser.add_argument('--input', type=Path, required=True, help='Original feature CSV')",
+    "parser.add_argument('--cache-file', type=Path, required=True, help='Raw Wikipedia/Wikidata JSON cache')",
+    "parser.add_argument('--category-cache', type=Path, required=True, help='wiki_categories.json with P31 labels and P279 hierarchy')",
+    "parser.add_argument('--category', required=True, help='Map category selecting validation rules')",
+    "parser.add_argument('--output', type=Path, help='Accepted enrichment CSV (required for batch mode)')",
+    "parser.add_argument('--diagnostics', type=Path, help='Full validation diagnostic CSV')",
+    "parser.add_argument('--validation-config', type=Path, default=Path('config/wiki_lookup_validation.yml'), help='Category validation YAML')",
+    "parser.add_argument('--preprocessing-config', type=Path, default=Path('config/wiki_lookup_preprocessing.yml'), help='Lookup preprocessing YAML used by wikipedia_cache.py')",
+    "parser.add_argument('--inspect', metavar='NAME', help='Read-only trace for one feature name')",
+    "parser.add_argument('--feature-id', help='Disambiguate multiple input features with the same name')",
+    "parser.add_argument('--lang', default='en', help='Wikipedia language code')",
+    "parser.add_argument('--id', default='osm_id', help='Feature ID column')",
+    "parser.add_argument('--name-col', default='name', help='Feature name column')",
+    "parser.add_argument('--sub-category-col', default='subclass', help='Feature category column')",
+    "parser.add_argument('--wiki-col', default='wikipedia', help='Wikipedia tag column')",
+    "parser.add_argument('--wikidata-col', default='wikidata', help='Wikidata tag column')",
+    "parser.add_argument('--lat-col', default='lat', help='OSM latitude column')",
+    "parser.add_argument('--lon-col', default='lon', help='OSM longitude column')"
+  ],
+  "geo_fuzzy_match": [
+    "parser.add_argument('--master', type=Path, required=True, help='Path to the master data CSV.')",
+    "parser.add_argument('--auxiliary', type=Path, required=True, help='Path to the auxiliary data CSV.')",
+    "parser.add_argument('--config', type=Path, required=True, help='Path to the YAML configuration file.')",
+    "parser.add_argument('--output', type=Path, required=True, help='Path for the output file.')",
+    "parser.add_argument('--explain', type=int, nargs='?', const=2, default=None, help='Activate explain mode.')",
+    "parser.add_argument('--ignore-errors', action='store_true', help='If present, the script will log warnings for data errors instead of exiting.')"
+  ],
+  "enrich_features": [
+    "parser.add_argument('--input', required=True, type=Path, help='Base CSV whose rows are retained.')",
+    "parser.add_argument('--config', required=True, type=Path, help='Standalone merge YAML (e.g. geysers_enrichment.yml) with id_column and named enrichment rules.')",
+    "parser.add_argument('--output', required=True, type=Path, help='Merged output CSV.')",
+    "parser.add_argument('--enrichment', action='append', default=[], metavar='NAME=FILE', help='Available named enrichment CSV; YAML selects which names to merge.')"
+  ],
+  "spatial_match": [
+    "parser.add_argument('features_name', help='Feature CSV')",
+    "parser.add_argument('external_name', help='External point CSV')",
+    "parser.add_argument('extent_name', choices=('CONUS', 'USWEST'), type=str.upper, help='Named processing extent')",
+    "parser.add_argument('--config', default=DEFAULT_MATCH_CONFIG, help=f'YAML matching configuration (default: {DEFAULT_MATCH_CONFIG})')",
+    "parser.add_argument('--db-config', default=DEFAULT_DB_CONFIG, help=f'YAML database configuration (default: {DEFAULT_DB_CONFIG})')",
+    "parser.add_argument('--output', type=Path, help='Final match CSV. Defaults beside the  input CSV.')",
+    "parser.add_argument('--touch-only', action='store_true', help='Touch the primary output file and exit without performing spatial matching.')",
+    "parser.add_argument('--external-output', type=Path, help='Filtered external CSV with external_id. Defaults beside the external CSV.')"
+  ],
+  "river_rasterize": [
+    "parser.add_argument('input_gpkg', type=Path, help='Input weighted river GeoPackage')",
+    "parser.add_argument('reference_raster', type=Path, help='Raster whose CRS, extent, transform, and dimensions define the output')",
+    "parser.add_argument('output_raster', type=Path, help='Output uint8 river-mask GeoTIFF')",
+    "parser.add_argument('--layer', default=DEFAULT_LAYER, help=f'Input GeoPackage layer (default: {DEFAULT_LAYER})')",
+    "parser.add_argument('--weight_field', default=DEFAULT_WEIGHT_FIELD, help=f'Numeric weight field (default: {DEFAULT_WEIGHT_FIELD})')",
+    "parser.add_argument('--min_weight', type=float, default=None, help='Skip river reaches whose weight is below this value. By default no weight-based filtering is applied.')",
+    "parser.add_argument('--input_min', type=float, default=DEFAULT_INPUT_MIN, help=f'Weight mapped to minimum width (default: {DEFAULT_INPUT_MIN})')",
+    "parser.add_argument('--input_max', type=float, default=DEFAULT_INPUT_MAX, help=f'Weight mapped to maximum width (default: {DEFAULT_INPUT_MAX})')",
+    "parser.add_argument('--min_width_m', type=float, default=DEFAULT_MIN_WIDTH_M, help=f'Minimum river width in metres (default: {DEFAULT_MIN_WIDTH_M})')",
+    "parser.add_argument('--max_width_m', type=float, default=DEFAULT_MAX_WIDTH_M, help=f'Maximum river width in metres (default: {DEFAULT_MAX_WIDTH_M})')",
+    "parser.add_argument('--burn_value', type=int, default=DEFAULT_BURN_VALUE, help=f'Value written for river pixels (default: {DEFAULT_BURN_VALUE})')",
+    "parser.add_argument('--background_value', type=int, default=DEFAULT_BACKGROUND_VALUE, help=f'Value written for unused pixels (default: {DEFAULT_BACKGROUND_VALUE})')",
+    "parser.add_argument('--nodata_value', type=int, default=DEFAULT_NODATA_VALUE, help='GeoTIFF NoData value. Default is 0, so unused pixels are both zero and NoData.')",
+    "parser.add_argument('--tile_size', type=int, default=DEFAULT_TILE_SIZE, help=f'Rasterization tile size in pixels (default: {DEFAULT_TILE_SIZE})')",
+    "parser.add_argument('--all_touched', action='store_true', help='Burn every pixel touched by a buffered river polygon')",
+    "parser.add_argument('--exclude_mask', type=Path, action='append', default=[], help='Polygon vector file whose area is excluded from the river mask. Repeat --exclude-mask to apply multiple masks. For multi-layer containers, the first layer is used.')"
+  ],
+  "duplicate_score": [
+    "parser.add_argument('--input', required=True, type=Path, help='Base features CSV for one ranking category')",
+    "parser.add_argument('--id-column', default='osm_id', help='Primary key column (default: osm_id)')",
+    "parser.add_argument('--output', required=True, type=Path, help='Enrichment CSV to create')"
+  ],
+  "osm_gpkg_reclassify": [
+    "parser.add_argument('input', type=Path)",
+    "parser.add_argument('output', type=Path)",
+    "parser.add_argument('--layer')",
+    "mode = parser.add_mutually_exclusive_group(required=True)",
+    "mode.add_argument('--config', type=Path)",
+    "mode.add_argument('--export-water', action='store_true', help='Export permanent water to one layer')",
+    "parser.add_argument('--no-water', action='store_true', help='Export an empty permanent-water layer')",
+    "parser.add_argument('--water-min-area-m2', type=float, help='Override area threshold for water classes')"
+  ]
+}

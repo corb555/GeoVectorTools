@@ -1,0 +1,61 @@
+# Example only. Build the real QID lists from wiki_categories.json and the
+# validation diagnostics produced by wikipedia_validate.py.
+validation:
+  defaults:
+    location:
+      max_distance_m: 5000
+
+    # Optional rules shared by every map category.
+    p31:
+      accept: []
+      reject:
+        - Q5       # example: human
+
+  categories:
+    peaks:
+      location:
+        max_distance_m: 2000
+      p31:
+        accept:
+          - Q8502
+          - Q8072
+        reject: []
+        sub_categories:
+          volcano:
+            accept:
+              - Q8072
+            reject: []
+
+    geysers:
+      location:
+        max_distance_m: 1000
+      p31:
+        accept:
+          - Q83471
+        reject: []
+
+    waterfalls:
+      location:
+        max_distance_m: 2000
+      p31:
+        accept:
+          - Q34038
+        reject: []
+
+    geology:
+      location:
+        max_distance_m: 10000
+      p31:
+        accept:
+          - Q736917
+          - Q35509
+        reject: []
+
+    placenames:
+      location:
+        max_distance_m: 15000
+      p31:
+        accept:
+          - Q486972
+          - Q2221906
+        reject: []

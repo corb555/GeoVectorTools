@@ -1,0 +1,40 @@
+# Generic external-point -> OSM-point matching configuration.
+#
+# The matching engine does not know what a peak or prominence is. This file
+# assigns semantic roles to source columns and defines optional conversions.
+
+osm:
+  id: osm_id
+  name: item_name
+  latitude: lat
+  longitude: lon
+  match_field: ele
+
+external:
+  latitude: latitude
+  longitude: longitude
+  match_field: elevation_m
+
+  retain_fields:
+    - key_saddle_latitude
+    - key_saddle_longitude
+
+  conversions:
+    - source: elevation_ft
+      target: elevation_m
+      factor: 0.3048
+
+    - source: prominence_ft
+      target: prominence_m
+      factor: 0.3048
+
+matching:
+  max_radius_m: 500
+  candidate_limit: 5
+
+  gates:
+    max_match_field_delta: 50
+
+  scoring:
+    distance_weight: 1.0
+    match_field_weight: 5.0

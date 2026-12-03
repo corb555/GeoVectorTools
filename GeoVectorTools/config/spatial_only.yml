@@ -1,0 +1,11 @@
+# Minimal configuration for a pure lat/lon match with no secondary field.
+
+osm:
+  id: osm_id
+  name: item_name
+  latitude: lat
+  longitude: lon
+
+external:
+  latitude: latitude
+  longitude: longitude

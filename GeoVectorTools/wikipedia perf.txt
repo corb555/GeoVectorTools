@@ -1,0 +1,113 @@
+Yes. The normalized cache changes the performance picture dramatically, and `match_wikipedia` is currently failing to take advantage of it.
+
+The biggest problem is `_lookup_wikipedia_entry()`. It scans **every Wikipedia cache entry**, case-folding each key until it finds matches. With ~312,000 entries, every logical lookup is O(N).
+
+Worse, a feature can invoke that scan several times: once for its requested Wikipedia title, again for a Wikidata enwiki sitelink, and then once for **every disambiguation/search candidate**.  At 12 rows/sec, this is very likely the dominant bottleneck.
+
+### The normalized cache should eliminate that entire search
+
+After migration, the cache already has canonical normalized keys. `Wikipedia.py` owns exactly that normalization policy through `_normalize_key()`, and acquisition already performs a normal dictionary `.get()` using that normalized key.  
+
+So matching should conceptually be:
+
+> title → `Wikipedia.py` normalizes key → one dictionary lookup
+
+That's O(1), rather than walking 312,000 keys.
+
+The old `_lookup_wikipedia_entry()` exists because the cache previously could contain multiple capitalization variants and needed to decide which one was usable. That logic is now obsolete. The migration has already made that decision. Keeping it in the matcher is both slow and duplicates the cache's identity rules.
+
+### Cache ownership
+
+I agree strongly with your boundary:
+
+**`wikipedia.py` should own all direct interaction with the Wikipedia/Wikidata cache.**
+
+Right now `wikipedia_match.py` still defines its own `load_cache()`, `_wikipedia_cache()`, and `_wikidata_cache()`.  Those should disappear from the matcher.
+
+I would give `Wikipedia` a small **read-only cache API** specifically for consumers such as `match_wikipedia`. Not the existing `lookup()` API, because `lookup()` is acquisition-oriented and can cause HTTP work. The matcher explicitly promises it performs no HTTP requests. 
+
+Conceptually, `Wikipedia.py` should provide operations equivalent to:
+
+* get cached Wikipedia article by `lang + requested title`, applying canonical normalization
+* get cached Wikidata entity by QID
+* perhaps report cache counts / expose cache statistics
+* optionally a combined cached lookup by Wikidata QID → enwiki title → cached Wikipedia page
+
+The exact names aren't important yet. The key contract is:
+
+> **The matcher passes identities; `Wikipedia.py` knows how those identities map to cache storage.**
+
+The matcher should never know that the cache key happens to be `en:some title`, shouldn't call `.casefold()` for cache identity, and shouldn't directly traverse the cache dictionaries.
+
+### Expected performance effect
+
+This is not a small optimization. Suppose a normal feature currently requires just one `_lookup_wikipedia_entry()`. That's ~312,000 string comparisons/case-fold operations per feature.
+
+A disambiguation feature with, say, 20 candidates can turn that into several **million cache-key comparisons for one OSM row**.
+
+After using normalized dictionary lookup, each of those becomes effectively one hash lookup.
+
+I would make this change **before optimizing anything else**. I would not be surprised if 12/sec turns into hundreds or thousands/sec for ordinary rows. Candidate-heavy rows will still cost more because they actually perform validation work, but the absurd N×cache-size factor disappears.
+
+### Second-tier opportunities
+
+Once that is fixed, there are several worthwhile optimizations, but I would measure again before implementing all of them.
+
+The next thing I'd examine is `expand_category_graph()`. Every candidate walks its P31/P279 ancestry from scratch.  Yet the same Wikidata classes will occur over and over across thousands of articles. That graph result is entirely a function of the direct P31 QIDs plus an immutable category cache. Memoizing expansion by the tuple/set of direct QIDs could eliminate a lot of repeated graph traversal. This belongs in `wikipedia_match.py`, because it is validation logic rather than Wikipedia cache access.
+
+Likewise, `_format_qid_labels()` repeatedly formats the same QID labels for diagnostics. That's probably smaller, but those formatted label strings could be cached cheaply.
+
+`SequenceMatcher` only runs in `_name_score()` for candidate matching.  I would leave that alone initially. It's not being executed for every ordinary direct hit, and compared with scanning 312k cache entries it is noise.
+
+### Pandas iteration
+
+The main loop uses `df.iterrows()`.  That's definitely slower than `itertuples()`, and once the cache lookup problem is removed it may become noticeable.
+
+But I would make this **phase two**, because changing `iterrows()` affects how several helpers consume rows (`parse_wiki_tag`, `_source_coordinates`, etc.). It's worth doing if the new rate still isn't where you want it, but I wouldn't muddy the cache fix with it.
+
+Potential later path:
+
+1. eliminate O(N) cache scans;
+2. benchmark;
+3. memoize category graph expansion;
+4. benchmark;
+5. switch `iterrows()` to a cheaper row representation;
+6. consider precomputing repeated preprocessing results for duplicate feature names/categories.
+
+### One more potentially useful optimization
+
+There are likely many repeated feature names. Right now every row performs `parse_wiki_tag()` and preprocessing again. The main loop does that independently for every feature.
+
+For a dataset containing hundreds of `Spring Creek`, `Pine Mountain`, etc., the normalized Wikipedia identity is the same. There are really two kinds of work:
+
+* **article-level work** — cache lookup, Wikidata context, category expansion, static article metadata;
+* **feature-level work** — location distance, source QID, subcategory rules, final diagnostics.
+
+Separating those could eventually give another substantial win. But again, I wouldn't do it yet because the current linear cache scan is so overwhelmingly wrong.
+
+### Recommended architecture
+
+I would make the immediate refactor very narrow:
+
+**`Wikipedia.py`**
+
+* owns loading/schema validation;
+* owns Wikipedia key normalization;
+* owns cached Wikipedia dictionary lookup;
+* owns cached Wikidata dictionary lookup;
+* owns all direct cache access;
+* guarantees cached lookup never performs HTTP.
+
+**`wikipedia_match.py`**
+
+* asks `Wikipedia` for cached entities by logical identity;
+* performs article resolution;
+* performs category/location/name validation;
+* produces outputs;
+* has no understanding of physical cache keys or cache mappings.
+
+Then delete `_lookup_wikipedia_entry()`, `load_cache()`, `_wikipedia_cache()`, and `_wikidata_cache()` from `wikipedia_match.py`.
+
+That gives you both the performance fix **and** the architectural cleanup you were aiming for when splitting `Wikipedia.py` out in the first place.
+
+The normalized cache was the prerequisite. Now that you've got **311,776 unique normalized keys with zero conflicts**, there is no reason for the matcher to rediscover capitalization equivalence by scanning the entire cache on every lookup.
