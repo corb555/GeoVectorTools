@@ -6,17 +6,17 @@ from functools import lru_cache
 from importlib.resources import files
 
 from geo_framework.cli import CommandRegistry
-from geo_framework.documentation_provider import DocumentationProvider, HelpRef
+from geo_framework.catalog_provider import CatalogProvider, HelpRef
 from GeoVectorTools.logger_formatter import configure_logging
 
 
 @lru_cache(maxsize=1)
-def _help_provider() -> DocumentationProvider | None:
+def _help_provider() -> CatalogProvider | None:
     """Load the static catalog without importing processing modules."""
-    resource = files("GeoVectorTools").joinpath("resources", "help.json")
+    resource = files("GeoVectorTools").joinpath("resources", "catalog.json")
     if not resource.is_file():
         return None
-    return DocumentationProvider.from_packages({"GeoVectorTools": "GeoVectorTools"})
+    return CatalogProvider.from_packages({"GeoVectorTools": "GeoVectorTools"})
 
 
 def _lookup_help(ref: HelpRef) -> str | None:

@@ -68,8 +68,9 @@ import re
 import sys
 from typing import Dict, List
 
+from elevation_fuzzy_match import clean_text
 from GeoVectorTools.piecewise_score import (prepare_and_validate_curve, calculate_piecewise_score, )
-from GeoVectorTools.text_similarity import text_similarity, clean_text, harmonic_mean
+from GeoVectorTools.text_similarity import text_similarity,  harmonic_mean
 import geopandas as gpd
 from GeoTier.spatial_index import SpatialIndex
 import pandas as pd

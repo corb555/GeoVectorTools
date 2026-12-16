@@ -36,7 +36,6 @@ from __future__ import annotations
 import argparse
 import math
 import re
-import time
 import shutil
 import sqlite3
 import subprocess
@@ -50,6 +49,7 @@ from shapely.ops import transform as shapely_transform
 from pyproj import CRS, Transformer
 from pathlib import Path
 
+from GeoVectorTools.util import ProgressReporter
 
 # Temporary Phase 1 defaults, retained only when no explicit exemptions are given.
 LEGACY_AREA_EXEMPT_TAGS = (("waterway", "riverbank"), ("water", "river"))
@@ -63,48 +63,6 @@ class ConversionError(Exception):
     """An actionable extraction or conversion failure."""
 
 
-
-
-class ProgressReporter:
-    """Report CLI stage progress with a GUI-friendly carriage-return heartbeat."""
-
-    def __init__(self, label: str, total: int | None = None, interval: float = 1.0):
-        self.label = label
-        self.total = total
-        self.interval = interval
-        self.started = time.monotonic()
-        self.last = 0.0
-        self.current = 0
-        self.detail = ""
-        print(f"{label}: starting ({total:,} features)" if total is not None
-              else f"{label}: starting", flush=True)
-
-    def update(self, current: int | None = None, detail: str = "", *, force: bool = False) -> None:
-        if current is not None:
-            self.current = current
-        if detail:
-            self.detail = detail
-        now = time.monotonic()
-        if not force and now - self.last < self.interval:
-            return
-        elapsed = max(0.001, now - self.started)
-        if self.total is not None:
-            pct = 100 * self.current / self.total if self.total else 100.0
-            rate = self.current / elapsed
-            remaining = (self.total - self.current) / rate if rate else 0
-            status = (f"{self.current:,}/{self.total:,} ({pct:.1f}%), "
-                      f"{rate:,.0f}/s, ETA {remaining:.0f}s")
-        else:
-            status = f"elapsed {elapsed:.0f}s"
-        suffix = f", {self.detail}" if self.detail else ""
-        print(f"{self.label}: {status}{suffix}\r", end="", flush=True)
-        self.last = now
-
-    def finish(self, detail: str = "") -> None:
-        self.update(self.current, detail, force=True)
-        # A newline terminates the progress update and records a final summary.
-        print(f"{self.label}: complete in {time.monotonic() - self.started:.1f}s"
-              + (f" ({detail})" if detail else ""), flush=True)
 
 
 def run_command(command: list[str], operation: str) -> None:

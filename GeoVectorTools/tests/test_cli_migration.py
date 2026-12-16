@@ -9,7 +9,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from geo_framework.documentation_provider import DocumentationProvider
+from geo_framework.catalog_provider import CatalogProvider
 from GeoVectorTools.commands import main, registry
 
 
@@ -34,7 +34,7 @@ class CLIMigrationTests(unittest.TestCase):
 
     def test_help_references(self) -> None:
         """Every command resolves to its exact packaged documentation entry."""
-        provider = DocumentationProvider.from_packages({'GeoVectorTools': 'GeoVectorTools'})
+        provider = CatalogProvider.from_packages({'GeoVectorTools': 'GeoVectorTools'})
         for spec in registry.commands:
             with self.subTest(command=spec.name):
                 self.assertEqual(provider.resolve_command(f'geo-vector {spec.name}'), spec.help_ref)

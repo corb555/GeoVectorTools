@@ -1,21 +1,23 @@
 #!/usr/bin/env python3
-"""
-Validate cached Wikipedia/Wikidata lookups and build trusted output.
-
-Inputs:
-- feature CSV
-- Wikipedia/Wikidata metadata cache
-- wiki_categories.json containing P31 labels and recursive P279 parents
-- category-specific validation YAML
-
-Outputs:
-- *_wikipedia_enrich.csv: ACCEPT rows only; safe for unconditional downstream use
-- *_wikipedia_diagnostics.csv: every attempted row with full validation context
-- *_wikipedia_validated.tsv: ACCEPT rows with the full resolved Wikipedia record
-  plus OSM/validation provenance; includes normalized summary plus summary_descriptive
-  with item-name and common placename boilerplate removed for text analysis
+"""Validate cached Wikipedia/Wikidata lookups and build trusted output.
 
 This utility performs no HTTP requests and never modifies either cache.
+
+Inputs:
+    - Feature CSV.
+    - Wikipedia/Wikidata metadata cache.
+    - wiki_categories.json containing P31 labels and recursive P279 parents.
+    - Category-specific validation YAML.
+
+Outputs:
+    - *_wikipedia_enrich.csv: ACCEPT rows only; safe for unconditional
+      downstream use.
+    - *_wikipedia_diagnostics.csv: Every attempted row with full
+      validation context.
+    - *_wikipedia_validated.tsv: ACCEPT rows with the full resolved
+      Wikipedia record plus OSM/validation provenance; includes
+      normalized summary plus summary_descriptive with item-name
+      and common placename boilerplate removed for text analysis.
 """
 
 from __future__ import annotations

@@ -1,0 +1,1671 @@
+{
+  "package": "GeoVectorTools",
+  "commands": 22,
+  "version": "0.5",
+  "source_revision": "6e29bf9a4d22876e4ed426bd3deb52d9c8c3d162-dirty",
+  "generator_version": "1.5",
+  "inspected_commands": 21,
+  "failed_commands": 1,
+  "arguments": 186,
+  "documented_arguments": 0,
+  "issue_counts": {
+    "COMMAND_RESOLUTION_ERROR": 1,
+    "MISSING_ARGUMENT_DOCUMENTATION": 186,
+    "MISSING_EXAMPLES": 20,
+    "MISSING_INPUTS": 20,
+    "MISSING_OUTPUTS": 20,
+    "OPTION_NAMING": 83
+  },
+  "issues": [
+    {
+      "command": "duplicate_score",
+      "code": "MISSING_INPUTS",
+      "field": ""
+    },
+    {
+      "command": "duplicate_score",
+      "code": "MISSING_OUTPUTS",
+      "field": ""
+    },
+    {
+      "command": "duplicate_score",
+      "code": "MISSING_EXAMPLES",
+      "field": ""
+    },
+    {
+      "command": "duplicate_score",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "input"
+    },
+    {
+      "command": "duplicate_score",
+      "code": "OPTION_NAMING",
+      "field": "--id-column"
+    },
+    {
+      "command": "duplicate_score",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "id-column"
+    },
+    {
+      "command": "duplicate_score",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "output"
+    },
+    {
+      "command": "enrich_features",
+      "code": "MISSING_INPUTS",
+      "field": ""
+    },
+    {
+      "command": "enrich_features",
+      "code": "MISSING_OUTPUTS",
+      "field": ""
+    },
+    {
+      "command": "enrich_features",
+      "code": "MISSING_EXAMPLES",
+      "field": ""
+    },
+    {
+      "command": "enrich_features",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "input"
+    },
+    {
+      "command": "enrich_features",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "config"
+    },
+    {
+      "command": "enrich_features",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "output"
+    },
+    {
+      "command": "enrich_features",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "enrichment"
+    },
+    {
+      "command": "geo_fuzzy_match",
+      "code": "COMMAND_RESOLUTION_ERROR",
+      "field": "geo_fuzzy_match: cannot resolve CLI documentation: cannot import name 'clean_text' from 'GeoVectorTools.text_similarity' (/Users/mike/Documents/PyCharm/GeoVectorTools/GeoVectorTools/text_similarity.py)"
+    },
+    {
+      "command": "spatial_match",
+      "code": "MISSING_INPUTS",
+      "field": ""
+    },
+    {
+      "command": "spatial_match",
+      "code": "MISSING_OUTPUTS",
+      "field": ""
+    },
+    {
+      "command": "spatial_match",
+      "code": "MISSING_EXAMPLES",
+      "field": ""
+    },
+    {
+      "command": "spatial_match",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "features_name"
+    },
+    {
+      "command": "spatial_match",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "external_name"
+    },
+    {
+      "command": "spatial_match",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "extent_name"
+    },
+    {
+      "command": "spatial_match",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "config"
+    },
+    {
+      "command": "spatial_match",
+      "code": "OPTION_NAMING",
+      "field": "--db-config"
+    },
+    {
+      "command": "spatial_match",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "db-config"
+    },
+    {
+      "command": "spatial_match",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "output"
+    },
+    {
+      "command": "spatial_match",
+      "code": "OPTION_NAMING",
+      "field": "--touch-only"
+    },
+    {
+      "command": "spatial_match",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "touch-only"
+    },
+    {
+      "command": "spatial_match",
+      "code": "OPTION_NAMING",
+      "field": "--external-output"
+    },
+    {
+      "command": "spatial_match",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "external-output"
+    },
+    {
+      "command": "align_osm",
+      "code": "MISSING_INPUTS",
+      "field": ""
+    },
+    {
+      "command": "align_osm",
+      "code": "MISSING_OUTPUTS",
+      "field": ""
+    },
+    {
+      "command": "align_osm",
+      "code": "MISSING_EXAMPLES",
+      "field": ""
+    },
+    {
+      "command": "align_osm",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "source"
+    },
+    {
+      "command": "align_osm",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "template"
+    },
+    {
+      "command": "align_osm",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "output"
+    },
+    {
+      "command": "align_osm",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "overwrite"
+    },
+    {
+      "command": "calc_latlon",
+      "code": "MISSING_INPUTS",
+      "field": ""
+    },
+    {
+      "command": "calc_latlon",
+      "code": "MISSING_OUTPUTS",
+      "field": ""
+    },
+    {
+      "command": "calc_latlon",
+      "code": "MISSING_EXAMPLES",
+      "field": ""
+    },
+    {
+      "command": "calc_latlon",
+      "code": "OPTION_NAMING",
+      "field": "--osm-file"
+    },
+    {
+      "command": "calc_latlon",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "osm-file"
+    },
+    {
+      "command": "calc_latlon",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "config"
+    },
+    {
+      "command": "calc_latlon",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "output"
+    },
+    {
+      "command": "calc_latlon",
+      "code": "OPTION_NAMING",
+      "field": "--build-dir"
+    },
+    {
+      "command": "calc_latlon",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "build-dir"
+    },
+    {
+      "command": "extract_osm",
+      "code": "MISSING_INPUTS",
+      "field": ""
+    },
+    {
+      "command": "extract_osm",
+      "code": "MISSING_OUTPUTS",
+      "field": ""
+    },
+    {
+      "command": "extract_osm",
+      "code": "MISSING_EXAMPLES",
+      "field": ""
+    },
+    {
+      "command": "extract_osm",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "input"
+    },
+    {
+      "command": "extract_osm",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "config"
+    },
+    {
+      "command": "extract_osm",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "output"
+    },
+    {
+      "command": "extract_osm",
+      "code": "OPTION_NAMING",
+      "field": "--touch-only"
+    },
+    {
+      "command": "extract_osm",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "touch-only"
+    },
+    {
+      "command": "extract_osm",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "substitutions"
+    },
+    {
+      "command": "extract_osm",
+      "code": "OPTION_NAMING",
+      "field": "--ignore-tags"
+    },
+    {
+      "command": "extract_osm",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "ignore-tags"
+    },
+    {
+      "command": "osm_gpkg_reclassify",
+      "code": "MISSING_INPUTS",
+      "field": ""
+    },
+    {
+      "command": "osm_gpkg_reclassify",
+      "code": "MISSING_OUTPUTS",
+      "field": ""
+    },
+    {
+      "command": "osm_gpkg_reclassify",
+      "code": "MISSING_EXAMPLES",
+      "field": ""
+    },
+    {
+      "command": "osm_gpkg_reclassify",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "input"
+    },
+    {
+      "command": "osm_gpkg_reclassify",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "output"
+    },
+    {
+      "command": "osm_gpkg_reclassify",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "layer"
+    },
+    {
+      "command": "osm_gpkg_reclassify",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "config"
+    },
+    {
+      "command": "osm_gpkg_reclassify",
+      "code": "OPTION_NAMING",
+      "field": "--export-water"
+    },
+    {
+      "command": "osm_gpkg_reclassify",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "export-water"
+    },
+    {
+      "command": "osm_gpkg_reclassify",
+      "code": "OPTION_NAMING",
+      "field": "--export-layer"
+    },
+    {
+      "command": "osm_gpkg_reclassify",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "export-layer"
+    },
+    {
+      "command": "osm_gpkg_reclassify",
+      "code": "OPTION_NAMING",
+      "field": "--no-water"
+    },
+    {
+      "command": "osm_gpkg_reclassify",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "no-water"
+    },
+    {
+      "command": "osm_gpkg_reclassify",
+      "code": "OPTION_NAMING",
+      "field": "--water-min-area-m2"
+    },
+    {
+      "command": "osm_gpkg_reclassify",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "water-min-area-m2"
+    },
+    {
+      "command": "osm_to_gpkg",
+      "code": "MISSING_INPUTS",
+      "field": ""
+    },
+    {
+      "command": "osm_to_gpkg",
+      "code": "MISSING_OUTPUTS",
+      "field": ""
+    },
+    {
+      "command": "osm_to_gpkg",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "input"
+    },
+    {
+      "command": "osm_to_gpkg",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "output"
+    },
+    {
+      "command": "osm_to_gpkg",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "include"
+    },
+    {
+      "command": "osm_to_gpkg",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "exclude"
+    },
+    {
+      "command": "osm_to_gpkg",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "layer"
+    },
+    {
+      "command": "osm_to_gpkg",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "name"
+    },
+    {
+      "command": "osm_to_gpkg",
+      "code": "OPTION_NAMING",
+      "field": "--osm-config"
+    },
+    {
+      "command": "osm_to_gpkg",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "osm-config"
+    },
+    {
+      "command": "osm_to_gpkg",
+      "code": "OPTION_NAMING",
+      "field": "--t-srs"
+    },
+    {
+      "command": "osm_to_gpkg",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "t-srs"
+    },
+    {
+      "command": "osm_to_gpkg",
+      "code": "OPTION_NAMING",
+      "field": "--no-make-valid"
+    },
+    {
+      "command": "osm_to_gpkg",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "no-make-valid"
+    },
+    {
+      "command": "osm_to_gpkg",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "lco"
+    },
+    {
+      "command": "osm_to_gpkg",
+      "code": "OPTION_NAMING",
+      "field": "--min-area-m2"
+    },
+    {
+      "command": "osm_to_gpkg",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "min-area-m2"
+    },
+    {
+      "command": "osm_to_gpkg",
+      "code": "OPTION_NAMING",
+      "field": "--area-exempt-tag"
+    },
+    {
+      "command": "osm_to_gpkg",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "area-exempt-tag"
+    },
+    {
+      "command": "osm_to_gpkg",
+      "code": "OPTION_NAMING",
+      "field": "--empty-layer"
+    },
+    {
+      "command": "osm_to_gpkg",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "empty-layer"
+    },
+    {
+      "command": "osm_to_gpkg",
+      "code": "OPTION_NAMING",
+      "field": "--no-water"
+    },
+    {
+      "command": "osm_to_gpkg",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "no-water"
+    },
+    {
+      "command": "publish_osm",
+      "code": "MISSING_INPUTS",
+      "field": ""
+    },
+    {
+      "command": "publish_osm",
+      "code": "MISSING_OUTPUTS",
+      "field": ""
+    },
+    {
+      "command": "publish_osm",
+      "code": "MISSING_EXAMPLES",
+      "field": ""
+    },
+    {
+      "command": "publish_osm",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "input"
+    },
+    {
+      "command": "publish_osm",
+      "code": "OPTION_NAMING",
+      "field": "--carto-dir"
+    },
+    {
+      "command": "publish_osm",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "carto-dir"
+    },
+    {
+      "command": "publish_osm",
+      "code": "OPTION_NAMING",
+      "field": "--log-level"
+    },
+    {
+      "command": "publish_osm",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "log-level"
+    },
+    {
+      "command": "lake_synthetic_depth",
+      "code": "MISSING_INPUTS",
+      "field": ""
+    },
+    {
+      "command": "lake_synthetic_depth",
+      "code": "MISSING_OUTPUTS",
+      "field": ""
+    },
+    {
+      "command": "lake_synthetic_depth",
+      "code": "MISSING_EXAMPLES",
+      "field": ""
+    },
+    {
+      "command": "lake_synthetic_depth",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "water_gpkg"
+    },
+    {
+      "command": "lake_synthetic_depth",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "lake_slopes_csv"
+    },
+    {
+      "command": "lake_synthetic_depth",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "reference_dem"
+    },
+    {
+      "command": "lake_synthetic_depth",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "output_depth_tif"
+    },
+    {
+      "command": "lake_synthetic_depth",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "layer"
+    },
+    {
+      "command": "lake_synthetic_depth",
+      "code": "OPTION_NAMING",
+      "field": "--grid-m"
+    },
+    {
+      "command": "lake_synthetic_depth",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "grid-m"
+    },
+    {
+      "command": "lake_synthetic_depth",
+      "code": "OPTION_NAMING",
+      "field": "--max-cells"
+    },
+    {
+      "command": "lake_synthetic_depth",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "max-cells"
+    },
+    {
+      "command": "lake_synthetic_depth",
+      "code": "OPTION_NAMING",
+      "field": "--depth-cap"
+    },
+    {
+      "command": "lake_synthetic_depth",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "depth-cap"
+    },
+    {
+      "command": "lake_synthetic_depth",
+      "code": "OPTION_NAMING",
+      "field": "--depth-scale"
+    },
+    {
+      "command": "lake_synthetic_depth",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "depth-scale"
+    },
+    {
+      "command": "lake_synthetic_depth",
+      "code": "OPTION_NAMING",
+      "field": "--basin-profile"
+    },
+    {
+      "command": "lake_synthetic_depth",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "basin-profile"
+    },
+    {
+      "command": "lake_synthetic_depth",
+      "code": "OPTION_NAMING",
+      "field": "--plateau-ratio"
+    },
+    {
+      "command": "lake_synthetic_depth",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "plateau-ratio"
+    },
+    {
+      "command": "lake_synthetic_depth",
+      "code": "OPTION_NAMING",
+      "field": "--basin-roundness"
+    },
+    {
+      "command": "lake_synthetic_depth",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "basin-roundness"
+    },
+    {
+      "command": "lake_synthetic_depth",
+      "code": "OPTION_NAMING",
+      "field": "--river-depth"
+    },
+    {
+      "command": "lake_synthetic_depth",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "river-depth"
+    },
+    {
+      "command": "lake_synthetic_depth",
+      "code": "OPTION_NAMING",
+      "field": "--skip-rivers"
+    },
+    {
+      "command": "lake_synthetic_depth",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "skip-rivers"
+    },
+    {
+      "command": "lake_synthetic_depth",
+      "code": "OPTION_NAMING",
+      "field": "--min-samples"
+    },
+    {
+      "command": "lake_synthetic_depth",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "min-samples"
+    },
+    {
+      "command": "lake_synthetic_depth",
+      "code": "OPTION_NAMING",
+      "field": "--default-slope"
+    },
+    {
+      "command": "lake_synthetic_depth",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "default-slope"
+    },
+    {
+      "command": "lake_synthetic_depth",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "overwrite"
+    },
+    {
+      "command": "lake_synthetic_depth",
+      "code": "OPTION_NAMING",
+      "field": "--overlap-policy"
+    },
+    {
+      "command": "lake_synthetic_depth",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "overlap-policy"
+    },
+    {
+      "command": "lake_synthetic_depth",
+      "code": "OPTION_NAMING",
+      "field": "--no-progress"
+    },
+    {
+      "command": "lake_synthetic_depth",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "no-progress"
+    },
+    {
+      "command": "lakeshore_slope",
+      "code": "MISSING_INPUTS",
+      "field": ""
+    },
+    {
+      "command": "lakeshore_slope",
+      "code": "MISSING_OUTPUTS",
+      "field": ""
+    },
+    {
+      "command": "lakeshore_slope",
+      "code": "MISSING_EXAMPLES",
+      "field": ""
+    },
+    {
+      "command": "lakeshore_slope",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "input_gpkg"
+    },
+    {
+      "command": "lakeshore_slope",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "slope_raster"
+    },
+    {
+      "command": "lakeshore_slope",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "output_csv"
+    },
+    {
+      "command": "lakeshore_slope",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "layer"
+    },
+    {
+      "command": "lakeshore_slope",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "samples"
+    },
+    {
+      "command": "lakeshore_slope",
+      "code": "OPTION_NAMING",
+      "field": "--inner-m"
+    },
+    {
+      "command": "lakeshore_slope",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "inner-m"
+    },
+    {
+      "command": "lakeshore_slope",
+      "code": "OPTION_NAMING",
+      "field": "--outer-m"
+    },
+    {
+      "command": "lakeshore_slope",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "outer-m"
+    },
+    {
+      "command": "lakeshore_slope",
+      "code": "OPTION_NAMING",
+      "field": "--min-valid-fraction"
+    },
+    {
+      "command": "lakeshore_slope",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "min-valid-fraction"
+    },
+    {
+      "command": "lakeshore_slope",
+      "code": "OPTION_NAMING",
+      "field": "--min-samples"
+    },
+    {
+      "command": "lakeshore_slope",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "min-samples"
+    },
+    {
+      "command": "lakeshore_slope",
+      "code": "OPTION_NAMING",
+      "field": "--debug-gpkg"
+    },
+    {
+      "command": "lakeshore_slope",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "debug-gpkg"
+    },
+    {
+      "command": "lakeshore_slope",
+      "code": "OPTION_NAMING",
+      "field": "--no-progress"
+    },
+    {
+      "command": "lakeshore_slope",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "no-progress"
+    },
+    {
+      "command": "render_lake_depth",
+      "code": "MISSING_INPUTS",
+      "field": ""
+    },
+    {
+      "command": "render_lake_depth",
+      "code": "MISSING_OUTPUTS",
+      "field": ""
+    },
+    {
+      "command": "render_lake_depth",
+      "code": "MISSING_EXAMPLES",
+      "field": ""
+    },
+    {
+      "command": "render_lake_depth",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "depth_tif"
+    },
+    {
+      "command": "render_lake_depth",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "output_tif"
+    },
+    {
+      "command": "render_lake_depth",
+      "code": "OPTION_NAMING",
+      "field": "--rgb-0m"
+    },
+    {
+      "command": "render_lake_depth",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "rgb-0m"
+    },
+    {
+      "command": "render_lake_depth",
+      "code": "OPTION_NAMING",
+      "field": "--rgb-deep"
+    },
+    {
+      "command": "render_lake_depth",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "rgb-deep"
+    },
+    {
+      "command": "render_lake_depth",
+      "code": "OPTION_NAMING",
+      "field": "--alpha-0m"
+    },
+    {
+      "command": "render_lake_depth",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "alpha-0m"
+    },
+    {
+      "command": "render_lake_depth",
+      "code": "OPTION_NAMING",
+      "field": "--alpha-deep"
+    },
+    {
+      "command": "render_lake_depth",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "alpha-deep"
+    },
+    {
+      "command": "render_lake_depth",
+      "code": "OPTION_NAMING",
+      "field": "--deep-at"
+    },
+    {
+      "command": "render_lake_depth",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "deep-at"
+    },
+    {
+      "command": "render_lake_depth",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "gamma"
+    },
+    {
+      "command": "render_lake_depth",
+      "code": "OPTION_NAMING",
+      "field": "--edge-ramp-px"
+    },
+    {
+      "command": "render_lake_depth",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "edge-ramp-px"
+    },
+    {
+      "command": "render_lake_depth",
+      "code": "OPTION_NAMING",
+      "field": "--river-width-px"
+    },
+    {
+      "command": "render_lake_depth",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "river-width-px"
+    },
+    {
+      "command": "render_lake_depth",
+      "code": "OPTION_NAMING",
+      "field": "--river-alpha"
+    },
+    {
+      "command": "render_lake_depth",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "river-alpha"
+    },
+    {
+      "command": "render_lake_depth",
+      "code": "OPTION_NAMING",
+      "field": "--river-rgb"
+    },
+    {
+      "command": "render_lake_depth",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "river-rgb"
+    },
+    {
+      "command": "render_lake_depth",
+      "code": "OPTION_NAMING",
+      "field": "--river-depth"
+    },
+    {
+      "command": "render_lake_depth",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "river-depth"
+    },
+    {
+      "command": "render_lake_depth",
+      "code": "OPTION_NAMING",
+      "field": "--no-progress"
+    },
+    {
+      "command": "render_lake_depth",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "no-progress"
+    },
+    {
+      "command": "river_rasterize",
+      "code": "MISSING_INPUTS",
+      "field": ""
+    },
+    {
+      "command": "river_rasterize",
+      "code": "MISSING_OUTPUTS",
+      "field": ""
+    },
+    {
+      "command": "river_rasterize",
+      "code": "MISSING_EXAMPLES",
+      "field": ""
+    },
+    {
+      "command": "river_rasterize",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "input_gpkg"
+    },
+    {
+      "command": "river_rasterize",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "reference_raster"
+    },
+    {
+      "command": "river_rasterize",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "output_raster"
+    },
+    {
+      "command": "river_rasterize",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "layer"
+    },
+    {
+      "command": "river_rasterize",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "weight_field"
+    },
+    {
+      "command": "river_rasterize",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "min_weight"
+    },
+    {
+      "command": "river_rasterize",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "input_min"
+    },
+    {
+      "command": "river_rasterize",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "input_max"
+    },
+    {
+      "command": "river_rasterize",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "min_width_m"
+    },
+    {
+      "command": "river_rasterize",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "max_width_m"
+    },
+    {
+      "command": "river_rasterize",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "burn_value"
+    },
+    {
+      "command": "river_rasterize",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "background_value"
+    },
+    {
+      "command": "river_rasterize",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "nodata_value"
+    },
+    {
+      "command": "river_rasterize",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "tile_size"
+    },
+    {
+      "command": "river_rasterize",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "all_touched"
+    },
+    {
+      "command": "river_rasterize",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "exclude_mask"
+    },
+    {
+      "command": "validate_elevation",
+      "code": "MISSING_INPUTS",
+      "field": ""
+    },
+    {
+      "command": "validate_elevation",
+      "code": "MISSING_OUTPUTS",
+      "field": ""
+    },
+    {
+      "command": "validate_elevation",
+      "code": "MISSING_EXAMPLES",
+      "field": ""
+    },
+    {
+      "command": "validate_elevation",
+      "code": "OPTION_NAMING",
+      "field": "--db-service"
+    },
+    {
+      "command": "validate_elevation",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "db-service"
+    },
+    {
+      "command": "validate_elevation",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "database"
+    },
+    {
+      "command": "validate_elevation",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "dem"
+    },
+    {
+      "command": "validate_elevation",
+      "code": "OPTION_NAMING",
+      "field": "--cache-file"
+    },
+    {
+      "command": "validate_elevation",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "cache-file"
+    },
+    {
+      "command": "validate_elevation",
+      "code": "OPTION_NAMING",
+      "field": "--marker-file"
+    },
+    {
+      "command": "validate_elevation",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "marker-file"
+    },
+    {
+      "command": "validate_elevation",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "diagnostics"
+    },
+    {
+      "command": "validate_elevation",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "table"
+    },
+    {
+      "command": "validate_elevation",
+      "code": "OPTION_NAMING",
+      "field": "--batch-size"
+    },
+    {
+      "command": "validate_elevation",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "batch-size"
+    },
+    {
+      "command": "validate_elevation",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "threshold"
+    },
+    {
+      "command": "validate_elevation",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "class"
+    },
+    {
+      "command": "extract_features",
+      "code": "MISSING_INPUTS",
+      "field": ""
+    },
+    {
+      "command": "extract_features",
+      "code": "MISSING_OUTPUTS",
+      "field": ""
+    },
+    {
+      "command": "extract_features",
+      "code": "MISSING_EXAMPLES",
+      "field": ""
+    },
+    {
+      "command": "extract_features",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "config"
+    },
+    {
+      "command": "extract_features",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "layer"
+    },
+    {
+      "command": "extract_features",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "profile"
+    },
+    {
+      "command": "extract_features",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "bbox"
+    },
+    {
+      "command": "extract_features",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "database"
+    },
+    {
+      "command": "extract_features",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "output"
+    },
+    {
+      "command": "extract_features",
+      "code": "OPTION_NAMING",
+      "field": "--count-tags"
+    },
+    {
+      "command": "extract_features",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "count-tags"
+    },
+    {
+      "command": "extract_features",
+      "code": "OPTION_NAMING",
+      "field": "--tag-count-config"
+    },
+    {
+      "command": "extract_features",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "tag-count-config"
+    },
+    {
+      "command": "extract_gpkg",
+      "code": "MISSING_INPUTS",
+      "field": ""
+    },
+    {
+      "command": "extract_gpkg",
+      "code": "MISSING_OUTPUTS",
+      "field": ""
+    },
+    {
+      "command": "extract_gpkg",
+      "code": "MISSING_EXAMPLES",
+      "field": ""
+    },
+    {
+      "command": "extract_gpkg",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "input_gpkg"
+    },
+    {
+      "command": "extract_gpkg",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "output_gpkg"
+    },
+    {
+      "command": "extract_gpkg",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "reference_raster"
+    },
+    {
+      "command": "extract_gpkg",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "layer"
+    },
+    {
+      "command": "extract_gpkg",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "where"
+    },
+    {
+      "command": "extract_gpkg",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "lco"
+    },
+    {
+      "command": "gpkg_calc",
+      "code": "MISSING_INPUTS",
+      "field": ""
+    },
+    {
+      "command": "gpkg_calc",
+      "code": "MISSING_OUTPUTS",
+      "field": ""
+    },
+    {
+      "command": "gpkg_calc",
+      "code": "MISSING_EXAMPLES",
+      "field": ""
+    },
+    {
+      "command": "gpkg_calc",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "input_gpkg"
+    },
+    {
+      "command": "gpkg_calc",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "output_gpkg"
+    },
+    {
+      "command": "gpkg_calc",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "layer"
+    },
+    {
+      "command": "gpkg_calc",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "column"
+    },
+    {
+      "command": "gpkg_calc",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "calc"
+    },
+    {
+      "command": "cache_wikipedia",
+      "code": "MISSING_INPUTS",
+      "field": ""
+    },
+    {
+      "command": "cache_wikipedia",
+      "code": "MISSING_OUTPUTS",
+      "field": ""
+    },
+    {
+      "command": "cache_wikipedia",
+      "code": "MISSING_EXAMPLES",
+      "field": ""
+    },
+    {
+      "command": "cache_wikipedia",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "input"
+    },
+    {
+      "command": "cache_wikipedia",
+      "code": "OPTION_NAMING",
+      "field": "--cache-file"
+    },
+    {
+      "command": "cache_wikipedia",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "cache-file"
+    },
+    {
+      "command": "cache_wikipedia",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "project"
+    },
+    {
+      "command": "cache_wikipedia",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "email"
+    },
+    {
+      "command": "cache_wikipedia",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "lang"
+    },
+    {
+      "command": "cache_wikipedia",
+      "code": "OPTION_NAMING",
+      "field": "--name-col"
+    },
+    {
+      "command": "cache_wikipedia",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "name-col"
+    },
+    {
+      "command": "cache_wikipedia",
+      "code": "OPTION_NAMING",
+      "field": "--category-col"
+    },
+    {
+      "command": "cache_wikipedia",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "category-col"
+    },
+    {
+      "command": "cache_wikipedia",
+      "code": "OPTION_NAMING",
+      "field": "--wiki-col"
+    },
+    {
+      "command": "cache_wikipedia",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "wiki-col"
+    },
+    {
+      "command": "cache_wikipedia",
+      "code": "OPTION_NAMING",
+      "field": "--wikidata-col"
+    },
+    {
+      "command": "cache_wikipedia",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "wikidata-col"
+    },
+    {
+      "command": "cache_wikipedia",
+      "code": "OPTION_NAMING",
+      "field": "--preprocessing-config"
+    },
+    {
+      "command": "cache_wikipedia",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "preprocessing-config"
+    },
+    {
+      "command": "cache_wikipedia",
+      "code": "OPTION_NAMING",
+      "field": "--marker-file"
+    },
+    {
+      "command": "cache_wikipedia",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "marker-file"
+    },
+    {
+      "command": "cache_wikipedia",
+      "code": "OPTION_NAMING",
+      "field": "--dry-run"
+    },
+    {
+      "command": "cache_wikipedia",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "dry-run"
+    },
+    {
+      "command": "cache_wikipedia",
+      "code": "OPTION_NAMING",
+      "field": "--fallback-search"
+    },
+    {
+      "command": "cache_wikipedia",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "fallback-search"
+    },
+    {
+      "command": "cache_wikipedia",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "force"
+    },
+    {
+      "command": "cache_wikipedia",
+      "code": "OPTION_NAMING",
+      "field": "--force-file"
+    },
+    {
+      "command": "cache_wikipedia",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "force-file"
+    },
+    {
+      "command": "cache_wikipedia",
+      "code": "OPTION_NAMING",
+      "field": "--trace-name"
+    },
+    {
+      "command": "cache_wikipedia",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "trace-name"
+    },
+    {
+      "command": "cache_wikipedia",
+      "code": "OPTION_NAMING",
+      "field": "--verify-cache-only"
+    },
+    {
+      "command": "cache_wikipedia",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "verify-cache-only"
+    },
+    {
+      "command": "import_wikipedia",
+      "code": "MISSING_INPUTS",
+      "field": ""
+    },
+    {
+      "command": "import_wikipedia",
+      "code": "MISSING_OUTPUTS",
+      "field": ""
+    },
+    {
+      "command": "import_wikipedia",
+      "code": "MISSING_EXAMPLES",
+      "field": ""
+    },
+    {
+      "command": "import_wikipedia",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "input"
+    },
+    {
+      "command": "import_wikipedia",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "output"
+    },
+    {
+      "command": "match_wikipedia",
+      "code": "MISSING_EXAMPLES",
+      "field": ""
+    },
+    {
+      "command": "match_wikipedia",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "input"
+    },
+    {
+      "command": "match_wikipedia",
+      "code": "OPTION_NAMING",
+      "field": "--cache-file"
+    },
+    {
+      "command": "match_wikipedia",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "cache-file"
+    },
+    {
+      "command": "match_wikipedia",
+      "code": "OPTION_NAMING",
+      "field": "--category-cache"
+    },
+    {
+      "command": "match_wikipedia",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "category-cache"
+    },
+    {
+      "command": "match_wikipedia",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "category"
+    },
+    {
+      "command": "match_wikipedia",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "output"
+    },
+    {
+      "command": "match_wikipedia",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "diagnostics"
+    },
+    {
+      "command": "match_wikipedia",
+      "code": "OPTION_NAMING",
+      "field": "--validation-config"
+    },
+    {
+      "command": "match_wikipedia",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "validation-config"
+    },
+    {
+      "command": "match_wikipedia",
+      "code": "OPTION_NAMING",
+      "field": "--preprocessing-config"
+    },
+    {
+      "command": "match_wikipedia",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "preprocessing-config"
+    },
+    {
+      "command": "match_wikipedia",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "inspect"
+    },
+    {
+      "command": "match_wikipedia",
+      "code": "OPTION_NAMING",
+      "field": "--feature-id"
+    },
+    {
+      "command": "match_wikipedia",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "feature-id"
+    },
+    {
+      "command": "match_wikipedia",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "lang"
+    },
+    {
+      "command": "match_wikipedia",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "id"
+    },
+    {
+      "command": "match_wikipedia",
+      "code": "OPTION_NAMING",
+      "field": "--name-col"
+    },
+    {
+      "command": "match_wikipedia",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "name-col"
+    },
+    {
+      "command": "match_wikipedia",
+      "code": "OPTION_NAMING",
+      "field": "--sub-category-col"
+    },
+    {
+      "command": "match_wikipedia",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "sub-category-col"
+    },
+    {
+      "command": "match_wikipedia",
+      "code": "OPTION_NAMING",
+      "field": "--wiki-col"
+    },
+    {
+      "command": "match_wikipedia",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "wiki-col"
+    },
+    {
+      "command": "match_wikipedia",
+      "code": "OPTION_NAMING",
+      "field": "--wikidata-col"
+    },
+    {
+      "command": "match_wikipedia",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "wikidata-col"
+    },
+    {
+      "command": "match_wikipedia",
+      "code": "OPTION_NAMING",
+      "field": "--lat-col"
+    },
+    {
+      "command": "match_wikipedia",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "lat-col"
+    },
+    {
+      "command": "match_wikipedia",
+      "code": "OPTION_NAMING",
+      "field": "--lon-col"
+    },
+    {
+      "command": "match_wikipedia",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "lon-col"
+    },
+    {
+      "command": "wiki_categories",
+      "code": "MISSING_INPUTS",
+      "field": ""
+    },
+    {
+      "command": "wiki_categories",
+      "code": "MISSING_OUTPUTS",
+      "field": ""
+    },
+    {
+      "command": "wiki_categories",
+      "code": "MISSING_EXAMPLES",
+      "field": ""
+    },
+    {
+      "command": "wiki_categories",
+      "code": "OPTION_NAMING",
+      "field": "--metadata-cache"
+    },
+    {
+      "command": "wiki_categories",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "metadata-cache"
+    },
+    {
+      "command": "wiki_categories",
+      "code": "OPTION_NAMING",
+      "field": "--category-cache"
+    },
+    {
+      "command": "wiki_categories",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "category-cache"
+    },
+    {
+      "command": "wiki_categories",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "project"
+    },
+    {
+      "command": "wiki_categories",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "email"
+    },
+    {
+      "command": "wiki_categories",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "language"
+    },
+    {
+      "command": "wiki_categories",
+      "code": "OPTION_NAMING",
+      "field": "--marker-file"
+    },
+    {
+      "command": "wiki_categories",
+      "code": "MISSING_ARGUMENT_DOCUMENTATION",
+      "field": "marker-file"
+    }
+  ]
+}

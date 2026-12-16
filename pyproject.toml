@@ -46,10 +46,48 @@ Repository = "https://github.com/corb555/GeoVectorTools"
 #       resource_data = f.read()
 geo_vector_tools = ["resources/*"]
 
+
+[tool.griffe2md]
+# Docstring rendering
+docstring_style = "google"
+docstring_section_style = "table"
+
+# API signatures and identity
+show_signature = true
+show_signature_annotations = true
+show_object_full_path = true
+show_bases = true
+annotations_path = "brief"
+merge_init_into_class = true
+
+# Member selection
+show_submodules = true
+show_if_no_docstring = false
+inherited_members = false
+filters = [
+    "!^_",
+    "!^[A-Z][A-Z0-9_]+$",
+]
+
+# Organization
+members_order = "alphabetical"
+group_by_category = true
+summary = true
+heading_level = 2
+
+# Static analysis
+allow_inspection = false
+force_inspection = false
+load_external_modules = false
+
+
 [tool.geoframework_build_catalog]
 source-roots = ["GeoVectorTools"]
 package = "GeoVectorTools"
 command-registry = "GeoVectorTools/commands.py"
-output = "GeoVectorTools/resources/help.json"
-exclude = ["Experimental/**", "tests/**"]
+output = "GeoVectorTools/resources/catalog.json"
+exclude = ["tests/**"]
 
+[tool.publish.jobs]
+Build-Help = "geoframework-build-catalog"
+Build-DevDocs = "griffe2md GeoVectorTools -o docs/API.md"
