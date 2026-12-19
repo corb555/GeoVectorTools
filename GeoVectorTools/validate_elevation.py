@@ -16,13 +16,24 @@ import re
 import sqlite3
 import sys
 import tempfile
+import time
 
 LOGGER = logging.getLogger("ValidateElevation")
+PROGRESS_INTERVAL_SECONDS = 1.0
 _RELATION = re.compile(r"^[A-Za-z_][A-Za-z0-9_]*\.[A-Za-z_][A-Za-z0-9_]*$")
 
 
 class ValidationError(ValueError):
     pass
+
+
+def _report_progress(message: str) -> None:
+    """Emit a flushed, carriage-return-terminated progress update.
+
+    Args:
+        message: Current validation status for the calling console.
+    """
+    print(message, end="\r", file=sys.stdout, flush=True)
 
 
 def parse_elevation(raw):
@@ -203,6 +214,7 @@ def run(connection, dem_path, marker, *, table,
     cache = None
     processed = changed = missing_dem = 0
     try:
+        _report_progress("Opening DEM and preparing elevation validation...")
         with rasterio.open(dem_path) as ds:
             if ds.crs is None:
                 raise ValidationError(f"DEM has no CRS: {dem_path}")
@@ -235,7 +247,12 @@ def run(connection, dem_path, marker, *, table,
             else:
                 writer = None
             last_id = None
+            batch_number = 0
             while True:
+                _report_progress(
+                    f"Validated {processed:,}; corrected {changed:,}; "
+                    f"without DEM {missing_dem:,} | Fetching batch {batch_number + 1:,}..."
+                )
                 with connection.cursor() as cur:
                     # Keyset pagination survives commits between batches.
                     cur.execute(f'''SELECT osm_id, name, tags -> 'ele', osm_ele,
@@ -253,6 +270,11 @@ def run(connection, dem_path, marker, *, table,
                     batch = cur.fetchall()
                 if not batch:
                     break
+                batch_number += 1
+                _report_progress(
+                    f"Validated {processed:,} | Batch {batch_number:,}: "
+                    f"Preparing {len(batch):,} features..."
+                )
                 coords = [transformer.transform(lon, lat) if lon is not None and lat is not None else (float('nan'),float('nan'))
                           for _, _, _, _, lon, lat in batch]
                 inside = []
@@ -272,6 +294,9 @@ def run(connection, dem_path, marker, *, table,
                     if lat is not None and lon is not None:
                         locations[i] = (lat, lon)
                 if cache is not None:
+                    _report_progress(
+                        f"Validated {processed:,} | Batch {batch_number:,}: Checking DEM cache..."
+                    )
                     sampled, misses = cache.lookup_batch(locations)
                     sample_indexes = list(misses)
                 else:
@@ -279,8 +304,17 @@ def run(connection, dem_path, marker, *, table,
                     sample_indexes = indexes
                 new_samples = []
                 if sample_indexes:
-                    for i, value in zip(sample_indexes,
-                                        ds.sample((coords[i] for i in sample_indexes), masked=True)):
+                    sample_count = len(sample_indexes)
+                    sample_status = (
+                        f"Validated {processed:,} | Batch {batch_number:,}: Sampling DEM"
+                    )
+                    _report_progress(f"{sample_status} 0/{sample_count:,}")
+                    next_report = time.monotonic() + PROGRESS_INTERVAL_SECONDS
+                    for completed, (i, value) in enumerate(
+                        zip(sample_indexes, ds.sample(
+                            (coords[i] for i in sample_indexes), masked=True)),
+                        start=1,
+                    ):
                         dem_value = None
                         sample_value = value[0]
                         if not hasattr(sample_value, 'mask') or not bool(sample_value.mask):
@@ -291,6 +325,15 @@ def run(connection, dem_path, marker, *, table,
                         if cache is not None and locations[i] is not None:
                             lat, lon = locations[i]
                             new_samples.append((lat, lon, dem_value))
+                        now = time.monotonic()
+                        if now >= next_report or completed == sample_count:
+                            _report_progress(
+                                f"{sample_status} {completed:,}/{sample_count:,}"
+                            )
+                            next_report = now + PROGRESS_INTERVAL_SECONDS
+                _report_progress(
+                    f"Validated {processed:,} | Batch {batch_number:,}: Validating elevations..."
+                )
                 updates = []
                 for i, (osm_id, name, raw, saved_original, lon, lat) in enumerate(batch):
                     original_raw = raw
@@ -314,6 +357,10 @@ def run(connection, dem_path, marker, *, table,
                                          '' if dem is None else round(dem, 3),
                                          new_ele if corrected else raw or '', reason])
                     processed += 1
+                _report_progress(
+                    f"Validated {processed:,}; corrected {changed:,}; "
+                    f"without DEM {missing_dem:,} | Writing {len(updates):,} rows..."
+                )
                 with connection.cursor() as cur:
                     cur.executemany(f'''UPDATE {table_sql}
                         SET tags = CASE WHEN %s::text IS NULL THEN tags
@@ -323,12 +370,19 @@ def run(connection, dem_path, marker, *, table,
                         [(e, e, original, oid) for e, original, oid in updates])
                 connection.commit()
                 if cache is not None:
+                    _report_progress(
+                        f"Validated {processed:,} | Batch {batch_number:,}: Saving DEM cache..."
+                    )
                     cache.save_batch(new_samples)
                 last_id = batch[-1][0]
-                print(
-                    f"Validated {processed} peaks; corrected {changed}; without DEM {missing_dem}",
-                    end="\r", file=sys.stderr, flush=True,
+                _report_progress(
+                    f"Validated {processed:,}; corrected {changed:,}; "
+                    f"without DEM {missing_dem:,}"
                 )
+            _report_progress(
+                f"Validated {processed:,}; corrected {changed:,}; "
+                f"without DEM {missing_dem:,} | Finalizing outputs..."
+            )
             if fp:
                 fp.flush()
                 os.fsync(fp.fileno())

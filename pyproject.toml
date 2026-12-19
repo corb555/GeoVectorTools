@@ -90,4 +90,7 @@ exclude = ["tests/**"]
 
 [tool.publish.jobs]
 Build-Help = "geoframework-build-catalog"
-Build-DevDocs = "griffe2md GeoVectorTools -o docs/API.md"
+Build-ApiDocs = "geoframework-build-api"
+
+[tool.geoframework_build_api]
+package = "GeoVectorTools"
