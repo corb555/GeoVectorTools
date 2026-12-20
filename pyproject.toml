@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "GeoVectorTools"
-version = "0.5"
+version = "0.6.0"
 description = "Geographic vector processing and feature enrichment utilities."
 authors = [{ name = "corb" }]
 readme = "docs/readme.md"
